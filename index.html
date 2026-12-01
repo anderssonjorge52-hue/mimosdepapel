@@ -411,7 +411,7 @@ footer p+p{margin-top:6px}
   document.querySelectorAll('.js-pc').forEach(e => { e.textContent = CFG.precoCompleto; });
   document.querySelectorAll('.js-buy').forEach(a => {
     const url = a.dataset.plan === 'completo' ? CFG.linkCompleto : CFG.linkEssencial;
-    if (url) { a.href = url; a.target = '_blank'; a.rel = 'noopener'; }
+    if (url) { const q = window.location.search.replace(/^\?/, ''); a.href = q ? url + (url.includes('?') ? '&' : '?') + q : url; a.target = '_blank'; a.rel = 'noopener'; }
   });
 
   const now = new Date();
